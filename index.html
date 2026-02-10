@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Menu UI</title>
+</head>
+<style>
+    :root {
+    --primary-brown: #a67c52;
+    --dark-brown: #5d2a18;
+    --light-beige: #f5f0e6;
+    --card-bg: #ece4d9;
+}
+
+body {
+    background-color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.menu-wrapper {
+    max-width: 900px;
+    width: 100%;
+}
+
+/* Header Styles */
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.title-group h1 {
+    font-size: 3rem;
+    color: var(--dark-brown);
+    margin: 0;
+    line-height: 1;
+}
+
+.subtitle {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--primary-brown);
+    font-size: 1.5rem;
+    margin-left: 20px;
+}
+
+.basket-btn {
+    background-color: var(--primary-brown);
+    color: white;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Category Chips */
+.categories {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 40px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.chip {
+    background-color: var(--primary-brown);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.chip.active {
+    opacity: 1;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Grid Layout */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+/* Card Styling */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 4px;
+    padding: 15px;
+    transition: transform 0.2s;
+}
+
+.image-box {
+    background-color: white;
+    border: 8px solid white;
+    height: 180px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.card h3 {
+    margin: 0;
+    color: var(--dark-brown);
+    font-size: 1.1rem;
+}
+
+.desc {
+    font-size: 0.8rem;
+    color: #a39385;
+    margin: 4px 0 15px 0;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-weight: bold;
+    color: var(--dark-brown);
+}
+
+.cart-btn {
+    background-color: #ffffff99;
+    border: 1px solid white;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+/* Footer */
+.footer-action {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.more-btn {
+    background-color: var(--primary-brown);
+    color: white;
+    border: none;
+    padding: 10px 40px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+<body>
+
+<div class="menu-wrapper">
+    <header class="menu-header">
+        <div class="title-group">
+            <h1>Menu</h1>
+            <span class="subtitle">drinks</span>
+        </div>
+        <button class="basket-btn">my basket</button>
+    </header>
+
+    <div class="categories">
+        <button class="chip active">Iced coffee</button>
+        <button class="chip">Milk-Based Coffee</button>
+        <button class="chip">Classic Coffee</button>
+        <button class="chip">Specialty Coffee</button>
+        <button class="chip">Sweet Coffee</button>
+    </div>
+
+    <div class="product-grid">
+        <!-- <div class="card">
+            <div class="image-box">
+                <img src="latte.png" alt="Latte">
+            </div>
+            <div class="card-info">
+                <h3>Latte</h3>
+                <p class="desc">espresso + lots of milk</p>
+                <div class="price-row">
+                    <span class="price">4.30$</span>
+                    <button class="cart-btn">to cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="image-box">
+                <img src="espresso.jpg" alt="Latte">
+            </div>
+            <div class="card-info">
+                <h3>Espresso</h3>
+                <p class="desc">espresso + lots of milk</p>
+                <div class="price-row">
+                    <span class="price">4.30$</span>
+                    <button class="cart-btn">to cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="image-box">
+                <img src="capuchino-removebg-preview.png" alt="Latte">
+            </div>
+            <div class="card-info">
+                <h3>Cappuchino</h3>
+                <p class="desc">espresso + lots of milk</p>
+                <div class="price-row">
+                    <span class="price">4.30$</span>
+                    <button class="cart-btn">to cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="image-box">
+                <img src="flatwhite.jpg" alt="Latte">
+            </div>
+            <div class="card-info">
+                <h3>Flat white</h3>
+                <p class="desc">espresso + lots of milk</p>
+                <div class="price-row">
+                    <span class="price">4.30$</span>
+                    <button class="cart-btn">to cart</button>
+                </div>
+            </div>
+        </div> -->
+        </div>
+
+    <div class="footer-action">
+        <button class="more-btn">More</button>
+    </div>
+</div>
+
+<script>
+  
+    const btn = document.querySelector(".more-btn");
+      const container = document.querySelector(".product-grid");
+      const URL = "./data.json";
+
+      async function addNewElement() {
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        for (let i = 0; i < data.length; i++) {
+          const dessertInfo = document.createElement("div");
+          dessertInfo.innerHTML = ` 
+          <div class="card">
+            <div class="image-box">
+                <img src="${data[i].image}">
+            </div>
+            <div class="card-info">
+                <h3>${data[i].name}</h3>
+                <p class="desc">${data[i].description}</p>
+                <div class="price-row">
+                    <span class="price">${data[i].price}$</span>
+                    <button class="cart-btn">to cart</button>
+                </div>
+            </div>
+        </div> `;
+          container.appendChild(dessertInfo);
+        }
+      }
+
+      btn.addEventListener("click", addNewElement);
+</script>
+</body>
+</html>
